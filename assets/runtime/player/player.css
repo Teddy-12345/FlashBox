@@ -1,0 +1,18 @@
+/* 隔离播放文档只承载 Flash 舞台。 */
+html, body { width: 100%; height: 100%; margin: 0; background: #000; overflow: hidden; }
+ruffle-player { display: block; width: 100%; height: 100%; }
+
+/* 移动触控层保留舞台可见区域，只有控件接收触摸。 */
+.touch-controls { position: fixed; inset: 0; pointer-events: none; color: white; font: 14px system-ui; }
+.touch-toolbar { position: absolute; top: 8px; right: 10px; display: flex; gap: 6px; align-items: start; }
+.touch-controls button, .touch-controls select, .touch-editor {
+  pointer-events: auto; color: white; background: rgb(24 30 42 / .76);
+  border: 1px solid rgb(255 255 255 / .28); border-radius: 10px; padding: 6px 9px;
+  backdrop-filter: blur(12px); touch-action: none;
+}
+.touch-controls select option { background: #202634; }
+.touch-editor { position: absolute; top: 40px; right: 0; width: min(270px, 65vw); max-height: 65vh; overflow: auto; touch-action: pan-y; }
+.touch-editor label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 5px 0; }
+.touch-key { position: absolute; transform: translate(-50%, -50%); width: var(--touch-size); height: var(--touch-size); font-size: 24px; }
+.touch-controls .touch-key { border-radius: 50%; background: rgb(24 30 42 / .54); }
+.touch-controls .touch-key[data-active] { background: rgb(82 110 162 / .8); }

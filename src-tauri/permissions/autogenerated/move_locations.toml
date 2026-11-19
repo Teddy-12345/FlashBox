@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-move-locations"
+description = "Enables the move_locations command without any pre-configured scope."
+commands.allow = ["move_locations"]
+
+[[permission]]
+identifier = "deny-move-locations"
+description = "Denies the move_locations command without any pre-configured scope."
+commands.deny = ["move_locations"]

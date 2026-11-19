@@ -1,0 +1,8 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [{ "label": "main", "title": "FlashBox", "decorations": true }],
+    "security": { "capabilities": ["android-main"] }
+  },
+  "bundle": { "android": { "minSdkVersion": 28 } }
+}

@@ -1,0 +1,261 @@
+/* Teddy-personal Components：源 palette、控件规格、字体和按钮样式；仅移除页面 scope。 */
+@font-face {
+  font-family: Inter;
+  src: url("/media/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: MiSans;
+  src: url("/media/fonts/MiSansVF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --palette-red: 245 34 45;
+  --palette-yellow: 250 219 20;
+  --palette-orange: 250 140 22;
+  --palette-blue: 22 119 255;
+  --palette-green: 82 196 26;
+  --palette-black: 0 0 0;
+  --palette-white: 255 255 255;
+  --palette-gray: 140 140 140;
+  --c-page: 247 247 247;
+  --c-surface: 255 255 255;
+  --c-surface-raised: 255 255 255;
+  --c-card: 255 255 255;
+  --c-chip: 239 239 239;
+  --c-hover: 229 229 229;
+  --c-line: 216 216 216;
+  --c-content: 20 20 20;
+  --c-muted: 98 98 98;
+  --c-faint: 115 115 115;
+  --c-nav-thumb: 219 219 219;
+  --c-accent: 19 105 224;
+  --c-accent-hover: 17 93 199;
+  --c-on-accent: 255 255 255;
+  --c-danger: 191 27 35;
+  --c-danger-hover: 167 23 31;
+  --c-success: 48 114 15;
+  --c-warning: 142 80 13;
+  --c-info: 19 105 224;
+  --c-rating: 120 105 10;
+  --c-danger-solid: 191 27 35;
+  --c-success-solid: 48 114 15;
+  --c-warning-solid: 142 80 13;
+  --c-info-solid: 19 105 224;
+  --c-select-bg: 220 235 255;
+  --c-select-hover: 201 224 255;
+  --c-select-line: 150 194 255;
+  --c-select-ink: 16 87 186;
+  --c-network-good: 82 196 26;
+  --c-network-fair: 250 219 20;
+  --c-network-poor: 245 34 45;
+  --c-network-empty: 224 224 224;
+  --preview-light-canvas: 232 232 232;
+  --preview-light-surface: 250 250 250;
+  --preview-light-rail: 212 212 212;
+  --preview-light-item: 226 226 226;
+  --preview-dark-canvas: 38 38 38;
+  --preview-dark-surface: 59 59 59;
+  --preview-dark-rail: 48 48 48;
+  --preview-dark-item: 85 85 85;
+  --glass: rgb(var(--c-surface) / 0.78);
+  --rim: rgb(var(--palette-white) / 0.85);
+  --shadow:
+    0 4px 18px rgb(var(--palette-black) / 0.045), 0 1px 3px rgb(var(--palette-black) / 0.025);
+  --shadow-float: 0 12px 38px rgb(var(--palette-black) / 0.11);
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --speed: 180ms;
+  color-scheme: light;
+}
+:root {
+  --font-ui:
+    "WebTV Inter", "Inter Variable", "Inter", "WebTV MiSans", "MiSans", "Microsoft YaHei",
+    "Segoe UI", sans-serif;
+  --ui-size-xs: 32px;
+  --ui-size-sm: 36px;
+  --ui-size-md: 40px;
+  --ui-size-lg: 44px;
+  --ui-size-xl: 48px;
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-nav: 18px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --page-gutter: clamp(20px, 2.5vw, 40px);
+  --group-gap: clamp(12px, 1.5vw, 20px);
+  --page-content-max: 1190px;
+  --results-content-max: var(--page-content-max);
+  --motion-hover: 150ms;
+  --motion-press: 110ms;
+  --motion-select: 200ms;
+  --motion-panel: 240ms;
+}
+.btn:not(.icon-button) > svg,
+.btn-primary:not(.icon-button) > svg,
+.btn-ghost:not(.icon-button) > svg {
+  width: var(--icon-nav);
+  height: var(--icon-nav);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.btn-ghost:disabled {
+  cursor: not-allowed;
+}
+.btn-ghost {
+  min-height: var(--ui-size-md);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 500;
+  transition:
+    background-color var(--speed),
+    color var(--speed),
+    box-shadow var(--speed),
+    transform var(--speed) var(--ease);
+}
+.btn-ghost:not(.icon-button) > svg {
+  width: var(--icon-nav);
+  height: var(--icon-nav);
+}
+.btn-ghost:disabled {
+  opacity: 0.38;
+}
+.btn-ghost:not(:disabled):active {
+  transform: scale(0.96);
+}
+.btn-ghost {
+  color: rgb(var(--c-muted));
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-line) / 0.5);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.015);
+}
+.btn-ghost:not(:disabled):hover {
+  color: rgb(var(--c-content));
+  background: rgb(var(--c-hover) / 0.65);
+}
+.btn-sm {
+  min-height: var(--ui-size-md);
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+.input {
+  min-height: var(--ui-size-md);
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--c-line) / 0.8);
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-content));
+  font-size: 14px;
+  transition:
+    border-color var(--speed),
+    box-shadow var(--speed);
+}
+.input::placeholder {
+  color: rgb(var(--c-faint));
+}
+.input:focus-visible {
+  outline: none;
+  border-color: rgb(var(--c-accent) / 0.6);
+  box-shadow: 0 0 0 4px rgb(var(--c-accent) / 0.1);
+}
+
+
+.icon-button {
+  width: var(--ui-size-md);
+  height: var(--ui-size-md);
+  min-height: var(--ui-size-md);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.ui-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  background: #fff;
+  color: #242424;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+.ui-button:hover:not(:disabled) {
+  border-color: #8e8e8e;
+  background: #fafafa;
+}
+.ui-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.ui-button:focus-visible,
+.ui-field input:focus-visible,
+.ui-range:focus-visible {
+  outline: 2px solid rgb(19 105 224 / 45%);
+  outline-offset: 2px;
+}
+.ui-button--primary {
+  border-color: var(--cp-accent);
+  background: var(--cp-accent);
+  color: white;
+}
+.ui-button--primary:hover:not(:disabled) {
+  border-color: var(--cp-accent-hover);
+  background: var(--cp-accent-hover);
+}
+.ui-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--cp-accent);
+}
+.ui-button--quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background: rgb(19 105 224 / 7%);
+  color: var(--cp-accent-hover);
+}
+.ui-button--danger {
+  border-color: #d8b1b3;
+  color: #b51f2b;
+}
+.ui-button--danger:hover:not(:disabled) {
+  border-color: #b51f2b;
+  background: #fff8f8;
+}
+.ui-button:disabled {
+  border-color: #e4e4e4;
+  background: #f7f7f7;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+
+.panel-dialog {
+  width: min(420px, calc(100vw - 36px));
+  border: 1px solid #e1e1e1;
+  border-radius: 16px;
+  background: #fff;
+  color: #222;
+  padding: 28px;
+  box-shadow: 0 25px 100px #0002;
+}
+
+.panel-dialog::backdrop {
+  background: #0a10216b;
+  backdrop-filter: blur(4px);
+}

@@ -1,0 +1,12 @@
+[[permission]]
+identifier = "app-commands"
+description = "FlashBox 宿主应用接口白名单"
+commands.allow = ["get_app_info", "list_games", "sync_official_games", "import_game", "update_game_metadata", "set_game_logo", "set_game_favorite", "start_game", "confirm_game_played", "stop_game", "write_game_save", "get_trainer_panel", "apply_trainer_action", "get_settings", "update_settings", "capture_shortcut", "install_game", "get_locations", "move_locations", "reset_settings", "factory_reset", "list_save_slots", "delete_save_slot", "uninstall_game", "choose_location", "open_location", "check_update", "install_app_update"]
+
+[[permission]]
+identifier = "android-app-commands"
+description = "Android 主界面接口，存储目录固定。"
+commands.allow = ["get_app_info", "list_games", "sync_official_games", "set_game_orientation", "set_game_favorite", "start_game", "confirm_game_played", "stop_game", "write_game_save", "get_settings", "update_settings", "install_game", "get_locations", "open_location", "reset_settings", "factory_reset", "list_save_slots", "delete_save_slot", "uninstall_game"]
+
+
+

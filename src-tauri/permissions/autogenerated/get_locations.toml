@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-locations"
+description = "Enables the get_locations command without any pre-configured scope."
+commands.allow = ["get_locations"]
+
+[[permission]]
+identifier = "deny-get-locations"
+description = "Denies the get_locations command without any pre-configured scope."
+commands.deny = ["get_locations"]

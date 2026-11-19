@@ -1,0 +1,5 @@
+/* 删除统一使用危险色描边、淡红底及轻量弹性按压，不参与极光配色。 */
+html:root :is(.delete-action,[data-delete-action="true"]) {border:1px solid rgb(var(--c-danger)/.35)!important;background:rgb(var(--c-danger)/.08)!important;color:rgb(var(--c-danger))!important;border-radius:10px;box-shadow:none;transition:background-color 180ms ease,border-color 180ms ease,transform 240ms cubic-bezier(.2,.8,.2,1)}
+html:root :is(.delete-action,[data-delete-action="true"]):hover:not(:disabled) {border-color:rgb(var(--c-danger)/.6)!important;background:rgb(var(--c-danger)/.14)!important;transform:scale(1.04)}
+html:root :is(.delete-action,[data-delete-action="true"]):active:not(:disabled) {background:rgb(var(--c-danger)/.21)!important;transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){html:root :is(.delete-action,[data-delete-action="true"]){transition:none}html:root :is(.delete-action,[data-delete-action="true"]):is(:hover,:active){transform:none}}

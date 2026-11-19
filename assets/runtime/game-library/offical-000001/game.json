@@ -1,0 +1,18 @@
+{
+  "id": "offical-000001",
+  "title": "老爹冰淇淋店中文版",
+  "description": "在海岛冰淇淋店接单，按顾客要求调配冰淇淋和配料。",
+  "genre": "模拟经营",
+  "controls": [
+    { "input": "鼠标左键", "action": "接单、选择配料与操作工作台" },
+    { "input": "鼠标拖动", "action": "添加配料与装饰" }
+  ],
+  "variant": { "kind": "original", "label": "" },
+  "logo": "logo.png",
+  "screenshots": ["screenshot-01.png"],
+  "sourceUrl": "https://www.7k7k.com/flash/142262.htm",
+  "entry": "game.swf",
+  "sha256": "c83cc563fe7b23f9229fc01ec7b93a64b919227002cbb33b5f17945c4c69d65d",
+  "bytes": 9212926
+}
+

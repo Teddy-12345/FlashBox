@@ -1,0 +1,32 @@
+/* Android 手机和平板布局，安全区由原生窗口提供。 */
+html[data-platform="android"] { --workbench-gutter: clamp(14px, 3vw, 36px); -webkit-text-size-adjust: 100%; }
+html[data-platform="android"] .page-content { padding-block: 14px; overscroll-behavior: contain; }
+html[data-platform="android"] .home-library { touch-action: none; }
+html[data-platform="android"] :is(.utility-library, .detail-screenshot) { touch-action: pan-y; }
+html[data-platform="android"] .home-feature { --home-preview-max-rows: 2; }
+html[data-platform="android"] .home-library-divider img { width: clamp(112px, 24vw, 224px); }
+html[data-platform="android"] .page-content .home-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px 9px; }
+html[data-platform="android"] .home-grid .game-icon { width: min(100%, 84px); }
+html[data-platform="android"] .utility-page-tools { margin-bottom: 12px; }
+.mobile-local-unavailable { min-height: min(52dvh, 340px); display: grid; place-content: center; justify-items: center; gap: 16px; color: var(--muted); }
+.mobile-local-unavailable .icon { width: clamp(92px, 26vw, 168px); height: auto; opacity: .68; }
+.mobile-local-unavailable p { margin: 0; font-size: 17px; font-weight: 600; }
+html[data-platform="android"] .flashbox-about { min-height: 0; }
+html[data-platform="android"] .st-settings-shell { min-height: 0; }
+.mobile-game-search { display: block; width: min(100%, 440px); height: 44px; margin: 0 auto 12px; padding: 0 13px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; }
+.mobile-nav, .mobile-player-controls { display: flex; justify-content: center; gap: 8px; padding: 6px var(--workbench-gutter); border-top: 1px solid var(--line); background: var(--surface); }
+.mobile-nav button, .mobile-player-controls button { flex: 1; max-width: 138px; min-height: 48px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font-size: 12px; }
+.mobile-nav button[aria-current="page"], .mobile-player-controls button[aria-pressed="true"] { background: var(--active); color: rgb(var(--c-select-ink)); }
+.mobile-nav .favorite-star { color: inherit; }
+.mobile-player-controls button { flex-direction: row; gap: 8px; }
+@media (max-width: 599px) {
+  html[data-platform="android"] .st-settings-shell { display: block; }
+  html[data-platform="android"] .st-settings-sidebar { border: 0; padding: 0; min-height: 0; }
+  html[data-platform="android"] .st-settings-categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
+  html[data-platform="android"] .st-settings-category { justify-content: center; padding: 0 4px; gap: 4px; font-size: 12px; }
+  html[data-platform="android"] .st-settings-category .icon { width: 14px; height: 14px; }
+}
+@media (min-width: 600px) {
+  html[data-platform="android"] .page-content .home-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  html[data-platform="android"] .st-settings-shell { column-gap: 18px; }
+}

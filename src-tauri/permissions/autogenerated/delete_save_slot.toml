@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-delete-save-slot"
+description = "Enables the delete_save_slot command without any pre-configured scope."
+commands.allow = ["delete_save_slot"]
+
+[[permission]]
+identifier = "deny-delete-save-slot"
+description = "Denies the delete_save_slot command without any pre-configured scope."
+commands.deny = ["delete_save_slot"]

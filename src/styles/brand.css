@@ -1,0 +1,110 @@
+/* FlashBox 品牌交互色：海军蓝正文、珊瑚红强调，语义状态色独立保留。 */
+:root {
+  --c-accent: 229 37 63;
+  --c-accent-hover: 198 26 49;
+  --c-content: 20 20 20;
+  --c-muted: 98 98 98;
+  --c-page: 247 247 247;
+  --c-surface: 255 255 255;
+  --c-surface-raised: 255 255 255;
+  --c-chip: 239 239 239;
+  --c-line: 216 216 216;
+  --c-hover: 229 229 229;
+  --c-nav-thumb: 249 215 221;
+  --c-select-bg: 252 228 232;
+  --c-select-ink: 181 23 47;
+  --c-select-line: 234 156 169;
+  --cp-accent: #e5253f;
+  --cp-accent-hover: #c61a31;
+}
+:root[data-theme="dark"] {
+  --c-page: 18 18 18;
+  --c-surface: 27 27 27;
+  --c-surface-raised: 36 36 36;
+  --c-content: 241 241 241;
+  --c-muted: 211 211 211;
+  --c-chip: 39 39 39;
+  --c-line: 62 62 62;
+  --c-hover: 53 53 53;
+  --c-nav-thumb: 111 35 55;
+  --c-select-bg: 83 30 47;
+  --c-select-ink: 255 167 182;
+  --c-select-line: 148 61 81;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --c-page: 18 18 18;
+    --c-surface: 27 27 27;
+    --c-surface-raised: 36 36 36;
+    --c-content: 241 241 241;
+    --c-muted: 211 211 211;
+    --c-chip: 39 39 39;
+    --c-line: 62 62 62;
+    --c-hover: 53 53 53;
+    --c-nav-thumb: 111 35 55;
+    --c-select-bg: 83 30 47;
+    --c-select-ink: 255 167 182;
+    --c-select-line: 148 61 81;
+  }
+}
+.st-settings-page .st-active-rail {
+  background: var(--accent);
+}
+.st-settings-page .st-settings-category[aria-selected="true"] {
+  box-shadow: none;
+  background: rgb(var(--c-select-bg));
+  color: rgb(var(--c-select-ink));
+}
+.st-settings-page
+  .st-settings-category[aria-selected="true"]
+  .st-category-icon {
+  background: transparent;
+  color: var(--accent);
+}
+.st-settings-page .st-settings-category:hover {
+  background: rgb(var(--c-hover) / 0.6);
+}
+.st-settings-page .st-category-icon {
+  background: transparent;
+}
+.st-settings-page .setting-choice [aria-pressed="true"] {
+  background: rgb(var(--c-select-bg));
+  color: rgb(var(--c-select-ink));
+  border-color: rgb(var(--c-select-line));
+}
+.st-settings-page .ios-startup-switch[aria-checked="true"] {
+  background: var(--accent);
+}
+.st-settings-page button:focus-visible,
+.app-chrome button:focus-visible {
+  outline-color: var(--accent);
+}
+.icon.favorite-star { color: #f9c31b; }
+.app-chrome .icon.favorite-star { color: inherit; }
+.brand-dark { display: var(--brand-dark-display, none) !important; }
+.brand-light { display: var(--brand-light-display, block) !important; }
+:root[data-theme="dark"] { --brand-dark-display: block; --brand-light-display: none; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] { --brand-dark-display: block; --brand-light-display: none; }
+}
+
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-page: var(--canvas); --cp-surface: var(--surface); --cp-ink: var(--ink);
+  --cp-muted: var(--muted); --cp-line: var(--line);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --cp-page: var(--canvas); --cp-surface: var(--surface); --cp-ink: var(--ink);
+    --cp-muted: var(--muted); --cp-line: var(--line);
+  }
+}
+.showcase-slide img, .settings-development img {
+  filter: var(--flashbox-placeholder-filter, none);
+}
+:root[data-theme="dark"] { --flashbox-placeholder-filter: invert(.85) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] { --flashbox-placeholder-filter: invert(.85) hue-rotate(180deg); }
+}

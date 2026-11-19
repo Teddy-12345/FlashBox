@@ -1,0 +1,128 @@
+/* WebTV 源样式的宿主组合适配，不覆盖上游滑片的弹性几何。 */
+#navigation-host { flex-shrink: 0; }
+.app-chrome { display: flex; position: relative; --mouse-pointer: pointer; --mouse-default: default; --mouse-grab: grab; --mouse-grabbing: grabbing; }
+.header-controls { flex: 1; min-width: 0; display: flex; align-items: center; }
+.header-drag-space { flex: 1; height: 100%; min-width: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.header-icon { display: inline-flex; pointer-events: none; }
+.header-icon > svg { width: var(--head-icon); height: var(--head-icon); }
+.header-search { display: flex; align-items: center; height: calc(var(--head-height) * .76); border-radius: 10px; flex-shrink: 1; min-width: 0; }
+.header-search.is-open { background: rgb(var(--c-chip) / .75); }
+.header-search-trigger { display: grid; place-items: center; width: calc(var(--head-height) * .76); height: 100%; flex-shrink: 0; border: 0; border-radius: 10px; background: transparent; color: rgb(var(--c-muted)); padding: 0; cursor: pointer; }
+.header-search-trigger:hover { color: rgb(var(--c-content)); }
+.header-search-reveal { overflow: hidden; min-width: 0; max-width: max(0px, calc(100vw - 365px)); }
+.header-search-reveal input { display: block; width: 100%; height: 34px; padding: 0 12px 0 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; color: var(--ink); }
+.chrome-home img { object-fit: contain; }
+@media(max-width:440px) { .header-controls > nav { display:flex; } .chrome-segments { display:inline-grid; } .chrome-overflow { display:none; } }
+/* 播放控件沿用分段控件尺寸，每个动作保持独立的按钮边界。 */
+.header-playback {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: var(--head-button);
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(var(--c-chip) / .75);
+}
+.header-playback button {
+  display: grid;
+  place-items: center;
+  width: var(--head-button);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+.header-playback button:enabled:hover { color: var(--ink); background: var(--hover); }
+.header-playback button:focus-visible { outline-offset: -2px; }
+.header-game-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+/* 搜索按钮与短输入框共用底板，图标和轮廓联动。 */
+.header-search { border: 1px solid transparent; transition: background .22s ease, border-color .22s ease; }
+.header-search.is-open { border-color: var(--line); }
+.header-search-trigger { transition: color .2s ease, background .2s ease; }
+.header-search:not(.is-open) .header-search-trigger:hover { background: var(--hover); }
+.header-search .header-icon { transition: transform .26s cubic-bezier(.16,1,.3,1), color .2s ease; }
+.header-search.is-open .header-icon { transform: scale(.86); color: var(--accent); }
+.header-search-reveal input { appearance: none; height: 30px; }
+@media (prefers-reduced-motion: reduce) {
+  .header-search, .header-search-trigger, .header-search .header-icon { transition: none; }
+}
+
+/* 标题栏在空白处拖动，所有可点控件保持固定尺寸和清晰反馈。 */
+.app-chrome { user-select: none; cursor: default; }
+.header-drag-space { cursor: default; }
+.header-playback {
+  height: auto; padding: 0; border: 0; border-radius: 0;
+  background: none; gap: 4px;
+}
+.header-playback button, .window-controls > button {
+  width: 36px; height: 36px; border-radius: 9px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .23s cubic-bezier(.2,.8,.2,1);
+}
+.header-playback button:disabled { cursor: default; }
+.header-playback button:enabled:hover, .window-controls > button:hover {
+  background: var(--hover); color: var(--ink);
+}
+.header-playback button:enabled:active { transform: scale(.91); }
+.header-playback button[data-action="player-pause"][aria-pressed="true"] {
+  background: rgb(var(--c-select-bg)); color: rgb(var(--c-select-ink));
+  border-color: rgb(var(--c-select-line) / .4);
+}
+.header-playback button[data-action="player-pause"]:enabled:hover {
+  background: rgb(var(--c-select-bg)); border-color: rgb(var(--c-select-line)); color: rgb(var(--c-select-ink));
+}
+.window-controls { gap: 3px; }
+.window-controls .window-dot {
+  width: auto; height: auto; border-radius: 0; background: none; box-shadow: none;
+}
+.window-controls .window-dot svg { width: 17px; height: 17px; }
+.window-controls > .window-close:hover { background: rgb(var(--c-select-bg)); color: rgb(var(--c-select-ink)); }
+.header-search.is-open .header-icon { transform: none; }
+.header-search-trigger { height: calc(var(--head-height) * .76 - 3px); }
+
+.header-search-slot { min-width: 0; }
+/* 折叠按钮的悬停底板与展开搜索框共用相同的正方形高度。 */
+.header-search { --search-size: calc(var(--head-height) * .76); height: var(--search-size); border: 0; }
+.header-search.is-open { box-shadow: inset 0 0 0 1px var(--line); }
+.header-search-trigger { width: var(--search-size); height: var(--search-size); }
+/* WebTV 的短描边逐段经过轮廓，动画与原图共用尺寸和偏移。 */
+.chrome-home {
+  --logo-size: calc(var(--head-height) * .76 * .65);
+  --logo-offset: calc(var(--head-gap) * .5 - .5px);
+}
+.chrome-home img, .chrome-home .flashbox-logo-trace {
+  grid-area: 1 / 1;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  transform: translateX(var(--logo-offset));
+}
+.flashbox-logo-trace { z-index: 1; color: var(--accent); pointer-events: none; }
+.flashbox-logo-trace path { animation: flashbox-trace .8s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes flashbox-trace {
+  0% { stroke-dashoffset: .18; opacity: 0; }
+  10% { opacity: 1; }
+  83% { opacity: 1; }
+  100% { stroke-dashoffset: -.82; opacity: 0; }
+}
+
+/* 缩小沿用图标库的横线，用光学偏移修正源路径的纵向留白。 */
+.window-controls .window-minimize .window-dot svg { transform: translateY(-3px); }
+.window-controls .window-maximize .window-dot svg { width: 15px; height: 15px; }
+
+/* 栏首图标和运行描边共用居中的画布。 */
+.chrome-home {
+  --logo-size: clamp(32px, calc(var(--head-height) * .68), 38px);
+  --logo-offset: 0px;
+  place-items: center;
+}
