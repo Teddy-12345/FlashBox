@@ -1,0 +1,2 @@
+FlashBox 0.5.1
+首次升级请先退出旧版。仅替换 FlashBox.exe，保留现有 user-data、offical、uesr 目录及自定义数据位置。
