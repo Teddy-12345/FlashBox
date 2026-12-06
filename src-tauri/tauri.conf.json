@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FlashBox",
+  "version": "0.5.1",
+  "identifier": "org.flashbox.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build:release-web",
+    "devUrl": "http://127.0.0.1:1437",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "FlashBox",
+        "decorations": false,
+        "dragDropEnabled": true,
+        "width": 1040,
+        "height": 780,
+        "center": true,
+        "minWidth": 960,
+        "minHeight": 680
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://flashbox-media.localhost flashbox-media:; frame-src 'self' http://flashbox-media.localhost flashbox-media:; connect-src 'self' ipc: http://ipc.localhost",
+      "capabilities": [
+        "main"
+      ]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "../assets/native/32x32.png",
+      "../assets/native/128x128.png",
+      "../assets/native/128x128@2x.png",
+      "../assets/native/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "dangerousInsecureTransportProtocol": true
+    }
+  }
+}
+
