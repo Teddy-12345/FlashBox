@@ -1,0 +1,123 @@
+/* 游戏详情以媒体为主，工具、媒体与说明共用一套响应式基准。 */
+.page-content[data-page="game"] {
+  display: flex;
+  padding: clamp(24px, 3.5vh, 44px) var(--workbench-gutter);
+}
+.game-detail-page {
+  width: 100%;
+  max-width: min(1540px, calc(100dvh * 1.54));
+  margin: 0 auto;
+  align-self: flex-start;
+  display: grid;
+  gap: clamp(16px, 1.8vw, 26px);
+}
+.detail-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.detail-toolbar .icon-button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.detail-toolbar .icon-button[aria-pressed="true"] { color: rgb(var(--c-danger)); }
+.game-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(280px, 1fr);
+  gap: clamp(32px, 4vw, 80px);
+  align-items: stretch;
+}
+.game-media-slot {
+  position: relative;
+  min-width: 0;
+  align-self: start;
+  aspect-ratio: 4 / 3;
+  max-height: calc(100dvh - 168px);
+  overflow: hidden;
+  border-radius: var(--workbench-radius);
+  background: rgb(var(--c-chip));
+}
+.detail-screenshot {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  animation: detail-appear .22s ease both;
+}
+.game-media-slot.is-placeholder .detail-screenshot { object-fit: contain; }
+.game-info-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 2.4vh, 30px);
+  padding-block: clamp(12px, 2.1vh, 24px) clamp(6px, 1vh, 14px);
+}
+.game-heading { display: flex; gap: clamp(14px, 1.3vw, 22px); align-items: center; }
+.game-heading img {
+  flex-shrink: 0;
+  width: clamp(46px, 5vw, 70px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 22%;
+  object-position: center;
+  background: transparent;
+}
+.game-heading h1 { font-size: clamp(21px, 2.35vw, 36px); line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.game-classification { color: var(--muted); margin: 0 0 7px; font-size: 13px; }
+.game-description { max-width: 43ch; color: var(--muted); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.detail-controls h2 { font-size: 13px; margin: 0 0 9px; }
+.control-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.control-chip { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; }
+.control-keys { display: flex; gap: 3px; }
+.control-keys kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--canvas); min-width: 25px; padding: 4px 6px; font: inherit; color: var(--ink); text-align: center; }
+.game-info-column .detail-primary { width: 100%; gap: 9px; min-height: clamp(46px, 3.4vw, 62px); font-size: clamp(13px, 1vw, 16px); font-weight: 650; }
+.detail-primary .icon { width: clamp(17px, 1.35vw, 23px); height: clamp(17px, 1.35vw, 23px); }
+.game-operation-status { color: var(--accent); margin: 8px 0 0; }
+.game-operation-status:empty { display: none; }
+@keyframes detail-appear { from { opacity: .7; } to { opacity: 1; } }
+@media (max-width: 800px) {
+  .game-detail-page { max-width: 660px; }
+  .game-detail-layout { grid-template-columns: 1fr; }
+  .game-info-column { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .detail-screenshot { animation: none; } }
+
+.detail-summary { display: grid; gap: 18px; }
+.detail-summary:empty { display: none; }
+.detail-launch { width: 100%; margin-top: auto; }
+.detail-gallery-dots {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; align-items: center; max-width: calc(100% - 24px); overflow: auto;
+  padding: 2px 5px; border-radius: 999px; background: rgb(0 0 0 / .62);
+}
+.detail-gallery-dots button {
+  display: grid; place-items: center; flex: 0 0 24px; height: 24px;
+  padding: 0; border: 0; border-radius: 50%; background: transparent;
+}
+.detail-gallery-dots span {
+  width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / .55);
+  transition: transform .18s ease, background-color .18s ease;
+}
+.detail-gallery-dots button:hover span { background: white; }
+.detail-gallery-dots button[aria-pressed="true"] span { background: white; transform: scale(1.4); }
+
+/* 详情长文在中段滚动，启动区始终与截图下沿对齐。 */
+@media (min-width: 801px) {
+  .game-info-column { height: 0; min-height: 100%; }
+  .game-heading, .detail-launch { flex-shrink: 0; }
+  .detail-summary { min-height: 0; overflow: auto; }
+}
+
+/* 收藏只用星标表达状态，按钮底板沿用中性色。 */
+.detail-toolbar .icon-button[data-action="favorite-game"][aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.detail-toolbar .icon-button[data-action="favorite-game"]:hover {
+  background: var(--hover);
+}
+.detail-toolbar .icon-button[data-action="favorite-game"]:active {
+  transform: scale(.93);
+}
+.game-info-column .detail-primary { margin-inline-start: 3px; max-width: calc(100% - 3px); }

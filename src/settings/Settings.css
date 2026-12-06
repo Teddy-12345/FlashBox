@@ -1,0 +1,325 @@
+/* WebTV 设置页的内容适配，布局与分类样式沿用原组件。 */
+.st-settings-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.st-settings-shell {
+  min-height: 420px;
+}
+.st-settings-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.st-settings-category {
+  position: relative;
+  cursor: pointer;
+}
+.st-settings-panel {
+  padding: 0 4px 24px;
+}
+.setting-icon {
+  display: inline-flex;
+}
+.setting-icon .icon {
+  width: 18px;
+  height: 18px;
+}
+.settings-section {
+  margin-bottom: 34px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.settings-section-title {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--st-border);
+}
+.section-inner {
+  padding: 8px 0 0;
+}
+.section-inner > .st-setting-row {
+  padding: 14px;
+  background: transparent;
+}
+.setting-choice {
+  display: flex;
+  gap: 6px;
+}
+.setting-choice [aria-pressed="true"] {
+  color: rgb(var(--c-select-ink));
+  background: rgb(var(--c-select-bg));
+  border-color: rgb(var(--c-select-line));
+}
+.setting-field {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+.key-field {
+  width: 76px;
+  text-align: center;
+}
+.st-setting-row {
+  gap: 18px;
+}
+.st-setting-row-control button:disabled,
+.st-setting-row-control input:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+.atelier-general .ios-startup-switch {
+  width: 51px;
+  height: 31px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(var(--c-muted) / 0.28);
+  flex: none;
+  transition: background 240ms ease;
+  cursor: pointer;
+}
+.atelier-general .ios-startup-switch[aria-checked="true"] {
+  background: rgb(var(--c-accent));
+}
+.atelier-general .ios-startup-switch span {
+  display: block;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px #0003;
+  transform: translateX(0);
+  transition: transform 320ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+.atelier-general .ios-startup-switch[aria-checked="true"] span {
+  transform: translateX(20px);
+}
+.settings-about {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.settings-about img {
+  width: min(300px, 80%);
+  height: auto;
+  object-fit: contain;
+}
+.settings-about > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+:root[data-theme="dark"] .settings-about img {
+  background: #fff;
+  border-radius: 8px;
+}
+@media (max-width: 650px) {
+  .st-settings-shell {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .st-settings-categories {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .st-settings-category {
+    padding: 8px;
+    min-width: 64px;
+    justify-content: center;
+  }
+  .st-category-icon {
+    display: none;
+  }
+  .st-category-copy strong {
+    font-size: 12px;
+  }
+  .st-settings-panel {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ios-startup-switch,
+  .ios-startup-switch span {
+    transition: none !important;
+  }
+}
+/* 原工程由全局 reset 提供的按钮基线，在局部移植时明确补齐。 */
+.st-settings-category {
+  border: 0;
+  background: transparent;
+  color: var(--st-subtle);
+}
+.st-settings-category:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 650px) {
+  .st-settings-sidebar {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .st-settings-category {
+    width: auto;
+    flex: 1;
+  }
+}
+/* 目录、管理和确认交互沿用应用的主题令牌及按钮。 */
+.storage-settings .preference-card { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.storage-settings .directory-row { display: flex; align-items: center; gap: 8px; padding: 12px; min-width: 0; }
+.storage-settings .directory-row + .directory-row { padding-top: 0; }
+.storage-settings .directory-label { flex: 0 0 58px; font-size: 13px; color: var(--muted); }
+.storage-settings .directory-path { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: rgb(var(--c-chip)); font-size: 12px; user-select: text; }
+.directory-actions, .settings-panel-actions, .settings-about-actions { display: flex; gap: 6px; align-items: center; }
+.settings-panel-actions { justify-content: flex-end; margin-top: 14px; }
+.settings-about-actions { justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.settings-keys { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+.settings-keys kbd { background: rgb(var(--c-chip)); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font: inherit; font-size: 12px; white-space: nowrap; }
+.management-item { border-bottom: 1px solid var(--line); }
+.management-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; }
+.management-game { display: flex; align-items: center; flex: 1; gap: 10px; min-width: 0; padding: 0; color: var(--ink); text-align: left; background: transparent; border: 0; }
+.management-game img { width: 40px; height: 40px; flex-shrink: 0; object-fit: contain; border-radius: 8px; }
+.management-game span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.game-management [aria-pressed='true'] { color: var(--accent); }
+.management-saves { padding-left: 50px; margin-bottom: 10px; color: var(--muted); font-size: 13px; }
+.management-empty { display: block; padding: 8px 0; }
+.settings-development { display: grid; place-items: center; min-height: 240px; }
+.settings-development img { width: min(50%, 220px); }
+.settings-dialog { box-sizing: border-box; width: min(440px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--surface); box-shadow: 0 18px 52px rgb(0 0 0 / .24); }
+.settings-dialog::backdrop { background: rgb(0 0 0 / .34); backdrop-filter: blur(4px); }
+.settings-dialog h2 { margin: 0 0 10px; font-size: 19px; }
+.settings-dialog p { color: var(--muted); line-height: 1.6; margin: 0; }
+.settings-dialog-option { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+
+/* 设置窗的路径、按键与存档控件采用精简对齐的行布局。 */
+.st-settings-page { max-width: var(--workbench-width); }
+.storage-settings .directory-row {
+  display: grid; grid-template-columns: 72px minmax(0,1fr) auto; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.storage-settings .directory-row + .directory-row { padding-top: 14px; }
+.storage-settings .directory-path { background: none; border: 0; border-radius: 0; padding: 4px 0; font-size: 13px; }
+.shortcut-key { min-width: 112px; font-size: 13px; font-weight: 600; }
+.shortcut-key[aria-pressed="true"] { border-color: var(--accent); background: rgb(var(--c-select-bg)); color: rgb(var(--c-select-ink)); }
+/* 存档弹层沿用设置控件的节奏，并让箭头与弹层状态一致。 */
+.management-disclosure {
+  margin-left: auto; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  color: var(--muted); transition: background .18s, color .18s;
+}
+.management-disclosure .setting-icon { transition: transform .22s var(--st-ease); }
+.management-game:hover .management-disclosure,
+.management-game[aria-expanded="true"] .management-disclosure { background: var(--hover); color: var(--ink); }
+.management-game[aria-expanded="true"] .management-disclosure .setting-icon { transform: rotate(180deg); }
+.management-saves {
+  position: fixed; inset: auto; margin: 0;
+  width: min(160px, calc(100vw - 24px)); user-select: none; max-height: min(260px, calc(100vh - 24px)); overflow: auto;
+  padding: 6px; border: 1px solid var(--line); border-radius: 13px;
+  color: var(--ink); background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+  opacity: 0; transform: translateY(-5px) scale(.98); transform-origin: top right;
+  transition: opacity .18s var(--st-ease, ease), transform .18s var(--st-ease, ease),
+    display .18s allow-discrete, overlay .18s allow-discrete;
+}
+.management-saves[data-side="above"] { transform-origin: bottom right; transform: translateY(5px) scale(.98); }
+.management-saves:popover-open { opacity: 1; transform: none; }
+@starting-style {
+  .management-saves:popover-open { opacity: 0; transform: translateY(-5px) scale(.98); }
+  .management-saves[data-side="above"]:popover-open { transform: translateY(5px) scale(.98); }
+}
+.management-saves-heading {
+  margin: 0; padding: 8px 10px 10px; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.management-saves-list { padding: 4px 0 0; }
+.management-save-slot { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 10px; align-items: center; min-height: 44px; padding: 3px 8px 3px 10px; }
+.management-save-slot + .management-save-slot { border-top: 1px solid var(--line); }
+.management-save-slot span:first-child { overflow-wrap: anywhere; }
+.management-empty { display: grid; align-items: center; min-height: 42px; padding: 0 10px; color: var(--muted); }
+.settings-dialog[open] { animation: fly-in .19s ease both; }
+@media (prefers-reduced-motion: reduce) { .settings-dialog[open] { animation: none; } }
+
+/* 原生复选框保留键盘交互，视觉使用 FlashBox 的圆角、边线和强调色。 */
+.settings-dialog-option input {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0 2px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .16s, background-color .16s;
+}
+.settings-dialog-option input:hover { border-color: var(--accent); }
+.settings-dialog-option input:checked { border-color: var(--accent); background: var(--accent); }
+.settings-dialog-option input:checked::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.settings-dialog-option input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* 标题和设置工作区共用居中的响应式宽度。 */
+.page-content[data-page="settings"] { --settings-page-width: clamp(760px, 74vw, 1140px); }
+.page-content[data-page="settings"] .utility-page-tools,
+.page-content[data-page="settings"] .st-settings-page { max-width: var(--settings-page-width); }
+.st-settings-shell { grid-template-columns: clamp(150px, 16vw, 190px) minmax(0, 1fr); }
+.st-settings-panel { max-width: none; }
+
+/* 关于页按品牌、站点、恢复和底栏分层，沿用设置页的颜色与控件。 */
+.flashbox-about {
+  width: min(100%, 560px);
+  min-height: max(0px, calc(100dvh - 205px));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 18px);
+  user-select: none;
+}
+.flashbox-about a { user-select: text; }
+.flashbox-about-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.flashbox-about-identity { display: grid; justify-items: center; align-content: center; min-height: 230px; padding: 22px 18px 18px; gap: 16px; }
+.flashbox-about-identity img { display: block; width: min(100%, 256px); height: auto; }
+.flashbox-about-build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 248px); margin: 0; }
+.flashbox-about-build > div { display: grid; justify-items: center; gap: 4px; padding: 7px 10px 8px; border: 1px solid var(--line); border-radius: 10px; }
+.flashbox-about-build dt { font-size: 11px; color: var(--muted); }
+.flashbox-about-build dd { margin: 0; font-size: 13px; font-weight: 550; overflow-wrap: anywhere; }
+.flashbox-about-resource { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-inline: 20px; padding: 9px 0; border-top: 1px solid var(--line); }
+.flashbox-about-resource:last-child { padding-bottom: 12px; }
+.flashbox-about-resource h3 { margin: 0 0 4px; font-size: 14px; }
+.flashbox-about-resource img { width: clamp(48px, 7.5vh, 72px); aspect-ratio: 1; background: #fff; border-radius: 4px; object-fit: contain; }
+.flashbox-about a, .about-text-action { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; overflow-wrap: anywhere; }
+.flashbox-about a:hover, .about-text-action:enabled:hover { color: var(--accent); }
+.flashbox-about-recovery { display: flex; flex-wrap: wrap; gap: 8px; }
+.flashbox-about-footer { margin-top: auto; padding-top: 12px; }
+.flashbox-about-footer p { margin: 0 0 8px; font-size: 13px; color: var(--muted); white-space: pre-line; }
+.flashbox-about-update { margin-bottom: 12px; text-align: center; }
+.flashbox-about-update strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.flashbox-about-links { display: flex; align-items: center; justify-content: center; gap: 13px; }
+.flashbox-about-links > span { width: 1px; height: 14px; background: var(--line); }
+.about-text-action { padding: 0; border: 0; background: transparent; font: inherit; font-size: 13px; }
+.page-content[data-page="settings"]:has(.flashbox-about) { user-select: none; }
+
+@media (min-width: 651px) {
+  .st-settings-shell:has(.flashbox-about) .st-settings-sidebar { align-self: start; min-height: 420px; }
+}

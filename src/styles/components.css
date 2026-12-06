@@ -1,0 +1,53 @@
+/* Teddy-personal Components 的布局适配，原始 palette/尺寸/按钮/弹窗样式位于 shared/components/library.css。 */
+:root {
+  font-family: Inter, MiSans, 'Microsoft YaHei', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --canvas: rgb(var(--c-page)); --surface: rgb(var(--c-surface));
+  --ink: rgb(var(--c-content)); --muted: rgb(var(--c-muted)); --line: rgb(var(--c-line));
+  --accent: rgb(var(--c-accent)); --hover: rgb(var(--c-hover)); --active: rgb(var(--c-select-bg));
+  --cp-page: #f7f7f7; --cp-surface: #fff; --cp-ink: #141414; --cp-muted: #626262;
+  --cp-line: #d8d8d8; --cp-accent: #1369e0; --cp-accent-hover: #115dc7;
+}
+:root[data-theme='dark'] {
+  --c-page: 26 26 26; --c-surface: 35 35 35; --c-line: 64 64 64; --c-content: 235 235 235;
+  --c-muted: 160 160 160; --c-hover: 58 58 58; --c-chip: 48 48 48;
+  --c-select-bg: 30 58 92; --c-select-ink: 150 194 255; --c-select-line: 61 103 158;
+  --cp-page: #1a1a1a; --cp-surface: #232323; --cp-ink: #ebebeb; --cp-muted: #a0a0a0; --cp-line: #404040;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --c-page: 26 26 26; --c-surface: 35 35 35; --c-line: 64 64 64; --c-content: 235 235 235;
+    --c-muted: 160 160 160; --c-hover: 58 58 58; --c-chip: 48 48 48;
+    --c-select-bg: 30 58 92; --c-select-ink: 150 194 255; --c-select-line: 61 103 158;
+    --cp-page: #1a1a1a; --cp-surface: #232323; --cp-ink: #ebebeb; --cp-muted: #a0a0a0; --cp-line: #404040;
+  }
+}
+.toolbar { gap: 16px; }
+.icon-button { padding: 10px; color: rgb(var(--c-muted)); }
+.icon-button[data-action='add'] { border: 1px solid rgb(var(--c-line) / .5); }
+.icon-button[aria-pressed='true'] { background: rgb(var(--c-select-bg)); color: rgb(var(--c-select-ink)); border-color: rgb(var(--c-select-line)); }
+.search-box { height: 38px; border: 1px solid rgb(var(--c-line)); border-radius: 10px; background: var(--surface); transition: border-color .18s, box-shadow .18s; }
+.search-box:focus-within { border-color: rgb(var(--c-accent) / .6); box-shadow: 0 0 0 3px rgb(var(--c-accent) / .08); }
+.search-box input { font-size: 13px; }
+.search-box kbd { font-family: Inter, MiSans, sans-serif; }
+.game-icon { background: rgb(var(--c-chip)); color: rgb(var(--c-muted)); border-color: rgb(var(--c-line) / .5); }
+.game-icon .game-symbol { opacity: .85; }
+.favorite-badge { color: rgb(var(--c-danger)); }
+.detail-icon { background: rgb(var(--c-chip)); color: rgb(var(--c-muted)); }
+.panel-dialog { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.panel-heading { padding: 0 0 22px; border: 0; }
+.panel-heading h2 { font-size: 20px; letter-spacing: -.025em; }
+.panel-body { padding: 0; }
+.dialog-actions .ui-button { font-size: 12px; }
+.primary-button, .secondary-button { flex: 1; }
+[data-tip]::after { background: #25282e; border-radius: 8px; font-size: 12px; padding: 9px 12px; }
+.toast { background: #262b34; border-radius: 12px; padding: 12px 20px; box-shadow: 0 8px 30px #0002; font-size: 13px; }
+@media (max-width: 800px) { .toolbar { gap: 10px; } }
+@media (max-width: 520px) { .toolbar { gap: 10px; } }
+/* 主题适配保留组件库几何与交互规格，颜色绑定应用当前主题。 */
+:root { background: var(--canvas); color: var(--ink); }
+.btn-ghost.icon-button { background: var(--surface); color: var(--muted); }
+.btn-ghost.icon-button:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.btn-ghost.icon-button[aria-pressed='true'] { background: var(--active); color: rgb(var(--c-select-ink)); }
+.ui-button:not(.ui-button--primary) { background: var(--surface); color: var(--ink); border-color: var(--line); }

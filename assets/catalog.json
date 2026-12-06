@@ -1,0 +1,20 @@
+{
+  "branding": {
+    "source": "branding/source/flashbox-original.png",
+    "appMark": "branding/app-mark.png",
+    "wordmark": "branding/logo-full.png"
+  },
+  "runtime": {
+    "root": "runtime",
+    "appMark": "runtime/branding/flashbox.png",
+    "wordmark": "runtime/branding/logo-full.png",
+    "favicon": "runtime/branding/flashbox-32.png",
+    "fonts": "runtime/media/fonts"
+  },
+  "native": { "windowsIcon": "native/icon.ico", "sizes": [32, 128, 256] },
+  "icons": {
+    "root": "icons",
+    "source": "Teddy-personal component library",
+    "notice": "icons/THIRD_PARTY_NOTICES.md"
+  }
+}

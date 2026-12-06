@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "仅允许主窗口访问明确列出的应用接口，不开放文件、进程或远程页面权限。",
+  "windows": ["main"],
+  "platforms": ["windows"],
+  "permissions": ["app-commands", "core:window:allow-minimize", "core:window:allow-toggle-maximize", "core:window:allow-is-fullscreen", "core:window:allow-set-fullscreen", "core:window:allow-close", "core:window:allow-start-dragging", "core:window:allow-is-maximized", "core:window:allow-unmaximize", "core:window:allow-outer-size", "core:window:allow-set-position", "core:window:allow-cursor-position", "core:event:allow-listen", "core:event:allow-unlisten"]
+}

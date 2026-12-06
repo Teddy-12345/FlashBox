@@ -1,0 +1,7 @@
+{
+  "identifier": "android-main",
+  "description": "Android 主界面使用本地库接口，播放沙箱不继承权限。",
+  "platforms": ["android"],
+  "windows": ["main"],
+  "permissions": ["android-app-commands"]
+}

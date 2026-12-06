@@ -1,0 +1,127 @@
+/* 页面布局；组件令牌及字体从 Teddy-personal Components 引入。 */
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; user-select: none; }
+button:disabled { cursor: not-allowed; opacity: .3; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.icon { display: block; width: 20px; height: 20px; flex: 0 0 auto; }
+#app { height: 100dvh; display: flex; flex-direction: column; }
+.app-bar { height: 52px; display: grid; grid-template-columns: 1fr minmax(150px, 260px) 1fr; gap: 16px; align-items: center; padding-left: 16px; border-bottom: 1px solid var(--line); background: var(--surface); flex-shrink: 0; user-select: none; }
+.left-tools, .window-tools { display: flex; align-items: center; }
+.left-tools { gap: 4px; }
+.left-tools .icon-button { width: 32px; height: 32px; min-height: 32px; padding: 7px; border: 0; box-shadow: none; background: transparent; }
+.logo-button { display: grid; place-items: center; width: 32px; height: 36px; background: none; border: 0; padding: 0; }
+.brand-placeholder { width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 6px; }
+.bar-divider { width: 1px; height: 20px; background: var(--line); margin: 0 8px; }
+.search-box { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0 10px; }
+.search-box .icon { width: 16px; height: 16px; color: var(--muted); }
+.search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); }
+.window-tools { justify-self: end; height: 100%; align-items: stretch; }
+.window-tools .icon-button { width: 44px; height: 100%; padding: 14px; border: 0; box-shadow: none; border-radius: 0; background: transparent; }
+.window-tools .icon { width: 16px; height: 16px; }
+.window-tools .icon-button:last-child:hover { background: #c42b1c; color: white; }
+.page-content { flex: 1; min-height: 0; position: relative; padding: 48px 42px; overflow-y: auto; scrollbar-gutter: stable; }
+.utility-page-tools { display: flex; align-items: center; gap: 14px; }
+.utility-page-tools h1 { margin: 0; font-size: clamp(24px, 2.5vw, 27px); line-height: 42px; letter-spacing: -.6px; }
+.utility-page-tools .icon-button { padding: 0; }
+.utility-heading-actions { display: flex; align-items: center; margin-left: auto; }
+.game-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 37px 20px; }
+.game-item { display: flex; justify-content: center; padding: 7px 0; }
+.game-icon { position: relative; width: 70px; height: 70px; border: 1px solid rgb(var(--c-line) / .5); border-radius: 10px; display: grid; place-items: center; background: rgb(var(--c-chip)); color: var(--muted); transition: transform 150ms; }
+.game-icon:hover { transform: translateY(-3px); }
+.game-symbol { width: 32px; height: 32px; opacity: .85; }
+.favorite-badge { position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; padding: 3px; background: var(--surface); color: rgb(var(--c-danger)); }
+.favorite-badge .icon { width: 12px; height: 12px; }
+.symbol-state, .center-page { min-height: 350px; height: 100%; display: grid; place-items: center; }
+.symbol-state > .icon { width: 40px; height: 40px; color: var(--muted); opacity: .35; }
+.file-drop { position: relative; width: 220px; height: 160px; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+.file-drop > .icon { width: 32px; height: 32px; }
+.file-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-drop:focus-within { outline: 2px solid var(--accent); }
+.theme-options, .game-actions { display: flex; gap: 14px; }
+.theme-options .icon-button { width: 64px; height: 56px; }
+.page-back { position: absolute; top: 24px; left: 28px; }
+.game-preview { display: grid; justify-items: center; gap: 28px; }
+.detail-icon { width: 90px; height: 90px; display: grid; place-items: center; border-radius: 12px; background: rgb(var(--c-chip)); color: var(--muted); }
+.detail-icon .icon { width: 38px; height: 38px; }
+@media (max-width: 850px) { .app-bar { grid-template-columns: 1fr minmax(130px, 180px) 1fr; gap: 10px; padding-left: 10px; } .left-tools { gap: 2px; } .bar-divider { margin: 0 4px; } .page-content { padding: 34px 24px; } }
+@media (max-width: 650px) { .app-bar { grid-template-columns: auto minmax(60px, 1fr) auto; gap: 6px; } .left-tools .icon-button { width: 26px; padding: 5px; } .bar-divider { display: none; } .window-tools .icon-button { width: 27px; padding: 6px; } .logo-button { width: 26px; } .page-content { padding: 24px 14px; } .game-grid { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 20px 12px; } .game-icon { width: 58px; height: 58px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* 对称内边距确保搜索栏按窗口几何中心对齐，窗口控制仍贴右边。 */
+.app-bar { --bar-inset: 16px; padding: 0 var(--bar-inset); }
+.window-tools { margin-right: calc(-1 * var(--bar-inset)); }
+@media (max-width: 850px) { .app-bar { --bar-inset: 10px; } }
+
+/* 各页共享窗口边距、宽度与控件尺寸，大屏扩展内容区。 */
+:root { --workbench-width: 1320px; --workbench-gutter: clamp(24px, 3.8vw, 64px); --workbench-radius: 16px; }
+.page-content { padding: clamp(24px, 3vw, 44px) var(--workbench-gutter); scrollbar-gutter: auto; }
+.utility-page-tools, .game-grid { max-width: var(--workbench-width); }
+.utility-page-tools { margin: 0 auto 22px; }
+.game-grid { grid-template-columns: repeat(auto-fill, minmax(114px, 1fr)); gap: 18px 14px; }
+.game-context-menu {
+  position: fixed; inset: auto; margin: 0; width: 150px; padding: 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  color: var(--ink); box-shadow: 0 12px 36px rgb(0 0 0 / .17);
+}
+.game-context-menu:popover-open { animation: fly-in .18s ease both; }
+.game-context-menu button {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px;
+  padding: 4px 10px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: inherit; font-size: 13px; text-align: left;
+}
+.game-context-menu button + button { margin-top: 4px; }
+.game-context-menu button:enabled:hover { background: var(--hover); }
+.game-context-menu .icon { width: 17px; height: 17px; }
+@keyframes fly-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .game-context-menu:popover-open { animation: none; } }
+
+/* 只在设置里显示滚动条，其余页面保留键盘和溢出内容访问。 */
+.page-content:not([data-page="settings"]), .page-content:not([data-page="settings"]) * { scrollbar-width: none; }
+.page-content[data-page="home"] { overflow: hidden; padding-bottom: 14px; }
+
+/* 拖入时以不抢鼠标的全窗提示标记导入范围。 */
+.drop-import-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--c-page) / .46);
+  pointer-events: none;
+}
+.drop-import-target {
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  width: min(50vw, 760px);
+  height: 48vh;
+  border: 2px dashed var(--accent);
+  border-radius: 24px;
+  background: rgb(var(--c-surface) / .55);
+  color: var(--ink);
+}
+.drop-import-target strong { font-size: clamp(24px, 3vw, 42px); }
+.drop-import-target span { color: var(--muted); font-size: 14px; }
+.drop-import-result {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 501;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(80vw, 580px);
+  max-height: 36vh;
+  overflow: hidden;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.drop-import-result[data-error=true] { border-color: var(--accent); }

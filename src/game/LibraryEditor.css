@@ -1,0 +1,12 @@
+/* 游戏管理使用平面表单和窄列分隔，沿用品牌交互色。 */
+.library-editor { max-width: 620px; margin: 0 auto; padding-bottom: 30px; }
+.library-editor h1 { font-size: 23px; margin: 22px 0; }
+.library-editor form { display: grid; gap: 17px; }
+.library-editor label { display: grid; gap: 8px; font-size: 13px; }
+.library-editor label :is(input, textarea, select) {
+  width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font: inherit;
+}
+.library-editor button[type=submit] { justify-self: start; }
+.library-editor [role=status] { color: var(--accent); font-size: 13px; }
+.library-editor [role=status]:empty { display: none; }

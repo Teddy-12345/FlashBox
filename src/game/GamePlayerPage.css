@@ -1,0 +1,20 @@
+/* 舞台填满播放页的可用空间，窗口模式下保留一圈留白。 */
+.page-content[data-page="player"] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 10px clamp(12px, 1.5vw, 24px) 14px;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+#app[data-game-fullscreen] #navigation-host { display: none; }
+#app[data-game-fullscreen] .page-content[data-page="player"] { padding: 0; }
+.player-stage:fullscreen, #app[data-game-fullscreen] .player-stage { border-radius: 0; }
+.player-stage { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; border-radius: 10px; background: #000; }
+.player-status { color: #a0aec0; }
+.player-status .icon { width: 42px; height: 42px; }
+.player-stage iframe { border: 0; width: 100%; height: 100%; min-height: 0; display: block; opacity: 0; }
+.player-stage[data-ready='true'] iframe { opacity: 1; }
+.player-pause-overlay { position: absolute; width: clamp(66px, 18vmin, 112px); padding: 0; border: 0; border-radius: 25%; background: transparent; }
+.player-pause-overlay img { display: block; width: 100%; }
+.player-pause-overlay:active { transform: scale(.95); }
+.save-warning { position: absolute; top: 10px; right: 10px; color: var(--accent); }
