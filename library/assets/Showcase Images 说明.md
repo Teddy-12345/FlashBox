@@ -2,7 +2,7 @@
 
 基于 Three.js、React Three Fiber 和 Next.js 的大屏图片轮播展示参考。图片沿三维圆柱呈螺旋排列，通过滚动带动旋转与惯性过渡，搭配 GLSL 着色器、抖动纹理和辉光效果。适合参考大屏图集的空间布局、交互和动效。
 
-- 本地源码：[showcase-images](showcase-images/)
+- 本地源码：[showcase-images](../../assets/showcase-images/)
 - 上游仓库：[cortiz2894/showcase-images](https://github.com/cortiz2894/showcase-images)
 - 在线演示：[Showcase Images](https://showcase-images.vercel.app/)
 
